@@ -25,6 +25,8 @@ This project solves that problem by packaging an entire four-room winter cottage
 
 Every piece of state, audio synthesis, canvas particle physics, and card personalization runs locally in the browser, while the sender's custom recipient name, signature, stationery theme, calligraphy font, wax seal emblem, and message paragraphs live directly inside clean URL query parameters (`?to=...&from=...`). A single static deployment can therefore generate unlimited personalized links and direct WhatsApp greeting messages without ever needing a server or database.
 
+> **Best Experienced on Laptop or Widescreen Desktop (`1320px+`):** While the app adapts cleanly to phones and tablets, its symmetrical side-by-side rooms (tree parlor, snow globe & stockings shelf, fireplace & letter spread), full surrounding winter scenery (corner pine garlands, all `12` twinkling string lights, horizon snowman & sparkles, hanging ornaments), `475`-particle wind-reactive snowfall, and cursor frost wiping are specifically composed for laptop and desktop monitors.
+
 ---
 
 ## Features
@@ -207,6 +209,8 @@ All personalization happens transparently on the client via `buildShareUrlFor()`
 The interface follows a **warm candlelit storybook cottage** aesthetic anchored in deep pine-night blues, aged parchment, crimson velvet, and antique gold brass (`wonderland.css`). Rather than filling every corner symmetrically or saturating the screen with neon holiday colors, snow frost settles naturally in asymmetric `2` to `4` corner clusters and soft mid-edge drifts around frosted containers, while floating ornaments and dense multi-depth snow keep the backdrop alive without distracting from readability.
 
 Every copy preset in `src/data/christmasJourneyData.ts` (`Warm Classic Wish`, `For Close Friends`, `For Family & Home`, `Sweet & Romantic`, `Fun Santa Delivery`, and `For Team & Work`) is crafted so the card adapts effortlessly whether you are sending a warm message to parents, teasing a best friend, writing something romantic to a partner, or thanking coworkers at the end of the year.
+
+The layout itself is **desktop-first by composition**: on widescreen displays (`>= 1320px`), the cottage stage opens out to show balanced two-column spreads beside peripheral ornaments, pine corner boughs, horizon snowmen, and `475` snow particles drifting with cursor wind physics. On smaller viewports (`<= 1020px`, `<= 920px`, and `<= 620px`), media queries progressively simplify outer decorations, stack columns vertically, switch to `275` snow flakes, and trim alternate eaves bulbs so mobile recipients still get a crisp, fast reading experience without clutter.
 
 ---
 
