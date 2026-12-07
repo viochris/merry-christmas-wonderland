@@ -8,6 +8,7 @@ const BASE_URL = process.env.APP_URL || 'http://localhost:5173/'
 const OUT_DIR = path.resolve('docs/screenshots')
 
 const SHOTS = [
+  { file: '00-entrance-parcel.png', query: '?room=1&curtain=1&to=Maya+%26+Family&from=Silvio+Christian&staticshot=1' },
   { file: '01-frosted-window.png', query: '?room=1&to=Maya+%26+Family&from=Silvio+Christian&staticshot=1' },
   { file: '02-musical-tree-parlor.png', query: '?room=2&to=Maya+%26+Family&from=Silvio+Christian&staticshot=1' },
   { file: '03-snowglobe-and-stockings.png', query: '?room=3&to=Maya+%26+Family&from=Silvio+Christian&staticshot=1' },

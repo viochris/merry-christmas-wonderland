@@ -13,6 +13,8 @@
 
 </div>
 
+![Christmas Delivery Entrance Parcel](docs/screenshots/00-entrance-parcel.png)
+
 ---
 
 ## Overview
@@ -32,13 +34,15 @@ Every piece of state, audio synthesis, canvas particle physics, and card persona
 The app guides the visitor through an illustrated winter envelope followed by four interactive rooms connected by a persistent brass sleigh navigation bar (`Snow Window`, `Christmas Tree`, `Snow Globe`, and `Greeting Card`). Progress in each room, such as wiped window frost, hung tree ornaments, and opened stockings, stays preserved whenever the visitor switches back and forth between tabs.
 
 #### 0. Wax-Sealed Christmas Parcel (`EntranceCurtain.tsx`)
-Before entering the cottage, the visitor receives a velvet ribbon-wrapped holiday parcel addressed personally to them (`Merry Christmas, [Recipient]!`) from the sender, stamped with an embossed portrait of Santa Claus waving hello. Clicking the crimson-and-gold wax seal (**Open Card**) triggers a confetti burst and unlocks the browser's Web Audio context synchronously inside that first user gesture so background music starts smoothly, while a quieter secondary button (**Open Silently**) enters the card muted for public or silent viewing.
+Before entering the cottage, the visitor first meets the unopened Christmas gift parcel shown at the top of this page: a forest-green and crimson velvet package stamped with `CHRISTMAS DELIVERY · DECEMBER 25`, a circular portrait of Santa Claus waving hello, and personalized addressing (`Merry Christmas, [Recipient]!` from `[Sender]`). Clicking **Tap Seal to Open Card & Play Music** fires a celebratory confetti burst, triggers an unwrap chime, unlocks the browser's `AudioContext` synchronously inside that first click gesture so background holiday music starts seamlessly, and animates the parcel away to reveal the cottage rooms. For public or quiet viewing, visitors can click **Open Without Music** to enter silently in muted mode and unmute anytime later from the top navigation bar.
 
 #### 1. Snow Window & Live Christmas Countdown (`MomentFrostWindow.tsx`)
 
 ![Moment 1: Snow Window & Christmas Countdown](docs/screenshots/01-frosted-window.png)
 
-Inside the first room, the visitor looks out through a four-pane cottage window heavily frosted over by winter ice (`~95%` covered at start), with faint glimpses of moonlight glowing behind the glass and a real-time **December 25 Countdown** ticking in `Days : Hours : Minutes : Seconds` along the wooden sill. By dragging a finger or cursor across the frosted `<canvas>` panes (or clicking **Clear Window** for instant access), crystalline frost wipes away under the touch point with gentle chime accents until the cleared area reaches `86%`. At that moment, the remaining edge frost melts clear to reveal Santa and his sleigh soaring over a snowy village, accompanied immediately by **Santa Claus's `"Ho! Ho! Ho!"` laugh** (`soundEngine.playSantaHoHoHo()`) and sleigh-bell sparkles, capturing the classic childhood feeling of clearing an icy window just in time to spot Santa outside.
+Inside the first room, the visitor looks toward a four-pane timber cottage window blanketed in winter ice (`~95%` covered at start, leaving a small `~5%` peek opening right over Santa's sleigh to spark curiosity). Built directly into the carved mahogany windowsill sits a live **December 25 Countdown Clock** (`COUNTDOWN TO DEC 25`) ticking in real time (`DDd : HHh : MMm : SSs` in steady `tabular-nums`) right down to Christmas Day; on December 25 itself the plaque celebrates `MERRY CHRISTMAS! IT IS DEC 25!`, and from December 26 onward it automatically rolls over to count down toward next year's December 25.
+
+When the visitor rubs or drags their finger or cursor across the frosted `<canvas>` glass, snow and ice erase smoothly beneath each stroke while soft sleigh-bell sparkles chime (`soundEngine.playSleighBellShimmer()`) and the live `% clear` counter updates beneath the frame. As soon as `86%` of the frost has been wiped away (or immediately when clicking the **Clear Window** shortcut button), the remaining edge ice melts completely clear over `420ms` (`is-melting-tail`), unveils the full aurora-lit snowy village with Santa flying overhead, plays an unwrap fanfare, and greets the visitor with **Santa Claus's warm `"Ho! Ho! Ho!"` laugh** (`soundEngine.playSantaHoHoHo()`). Once revealed, visitors can step inside to Room 2 or click **Snow Window Again** on the sill to re-frost the glass and replay the reveal.
 
 #### 2. Decorate the Christmas Tree (`MomentTrimTree.tsx`)
 
@@ -119,7 +123,7 @@ By default, Vite serves the app locally at `http://localhost:5173/`.
 | `npm run build` | Type-checks and builds the static production bundle into `dist/` |
 | `npm run preview` | Serves the compiled production `dist/` folder locally for final verification |
 | `node scripts/self-check.mjs` | Verifies December 25 countdown math, `< 5 MB` asset budgets, and zero em dashes across source/docs |
-| `node scripts/capture-hd-screenshots.mjs` | Captures all four `1920x1080` room screenshots into `docs/screenshots/` using headless Chrome CDP (expects preview server running) |
+| `node scripts/capture-hd-screenshots.mjs` | Captures all five `1920x1080` screenshots (entrance parcel + 4 cottage rooms) into `docs/screenshots/` using headless Chrome CDP (expects preview server running) |
 
 ### Deployment
 
@@ -146,7 +150,7 @@ merry-christmas-wonderland/
 │   ├── capture-hd-screenshots.mjs         # Automated headless Chrome CDP screenshot tool
 │   └── self-check.mjs                     # Countdown, asset size & text check script
 ├── docs/
-│   └── screenshots/                       # 4 latest 1920x1080 documentation screenshots
+│   └── screenshots/                       # 5 latest 1920x1080 documentation screenshots (00-entrance to 04-card)
 ├── src/
 │   ├── audio/
 │   │   └── soundEngine.ts                 # Hybrid MP3 + Web Audio synth + SFX + Santa voice
