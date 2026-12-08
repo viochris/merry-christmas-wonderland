@@ -9,7 +9,7 @@ export function buildWhatsAppShareUrl(config: ChristmasCardConfig, shareUrl: str
   const lines = [
     `*Merry Christmas, ${config.to}!*`,
     '',
-    'I put together an interactive Christmas card for you. Open the link when you have a moment to wipe the snowy window, trim the tree, shake the snow globe, and read my note inside:',
+    'Wishing you a warm, peaceful, and joyful holiday season. Please take a little moment to open this Christmas card I prepared for you:',
     '',
     shareUrl,
     '',
