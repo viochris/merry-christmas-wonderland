@@ -183,9 +183,21 @@ export function App() {
     url.searchParams.delete('curtain')
     url.searchParams.set('to', cfg.to)
     url.searchParams.set('from', cfg.from)
-    url.searchParams.set('paper', cfg.paper)
-    url.searchParams.set('font', cfg.font)
-    url.searchParams.set('seal', cfg.seal)
+    if (cfg.paper !== 'candy') {
+      url.searchParams.set('paper', cfg.paper)
+    } else {
+      url.searchParams.delete('paper')
+    }
+    if (cfg.font !== 'caveat') {
+      url.searchParams.set('font', cfg.font)
+    } else {
+      url.searchParams.delete('font')
+    }
+    if (cfg.seal !== 'star') {
+      url.searchParams.set('seal', cfg.seal)
+    } else {
+      url.searchParams.delete('seal')
+    }
     if (!cfg.includeSeal) {
       url.searchParams.set('noseal', '1')
     } else {

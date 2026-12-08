@@ -658,6 +658,7 @@ video {
   font-family: var(--font-serif);
   font-size: 0.84rem;
   font-weight: 700;
+  white-space: nowrap;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
 }
 
@@ -1044,14 +1045,18 @@ video {
 
 .melt-frost-link {
   min-height: 44px;
-  padding: 0.36rem 0.9rem;
+  padding: 0.42rem 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background-color: rgba(255, 249, 240, 0.14);
   color: var(--gold-warm);
   border: 1.5px solid rgba(244, 201, 93, 0.55);
   border-radius: 10px;
   font-family: var(--font-serif);
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   font-weight: 700;
+  white-space: nowrap;
 }
 
 /* ==========================================================================
@@ -1239,6 +1244,8 @@ video {
   border-radius: 8px;
   font-size: 0.78rem;
   font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* ==========================================================================
@@ -1299,6 +1306,8 @@ video {
   font-size: 0.68rem;
   font-weight: 700;
   color: var(--snow-ivory);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .globe-touch-target {
@@ -1441,6 +1450,10 @@ video {
 }
 
 .realistic-sock-svg {
+  width: 100%;
+  max-width: 114px;
+  height: auto;
+  display: block;
   filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.42));
 }
 
@@ -1603,13 +1616,16 @@ video {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.28rem;
 }
 
 .quote-card-kicker {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
+  min-width: 0;
+  flex: 1;
+  text-align: left;
   font-family: var(--font-serif);
   font-size: 0.74rem;
   font-weight: 700;
@@ -1617,8 +1633,14 @@ video {
 }
 
 .quote-cycle-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  white-space: nowrap;
   min-height: 28px;
-  padding: 0.14rem 0.58rem;
+  padding: 0.14rem 0.62rem;
   border-radius: 999px;
   border: 1px solid rgba(244, 201, 93, 0.55);
   background: rgba(200, 30, 30, 0.85);
@@ -1867,6 +1889,8 @@ video {
   font-family: var(--font-serif);
   font-size: 0.78rem;
   font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .voice-narrate-btn.is-speaking {
@@ -2310,6 +2334,42 @@ video {
 
   .cottage-window-frame {
     padding: 0.85rem 0.75rem 0.75rem;
+  }
+
+  .wooden-windowsill-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sill-brass-plaque {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .melt-frost-link {
+    width: 100%;
+    text-align: center;
+  }
+
+  .parlor-side-tray,
+  .interactive-pine-canvas-box,
+  .crystal-globe-panel,
+  .holly-mantel-panel,
+  .hearth-side-column {
+    padding: 0.95rem 0.85rem;
+  }
+
+  .stocking-tag-name {
+    font-size: clamp(0.86rem, 3.2vw, 1.08rem);
+  }
+
+  .studio-modal-dialog {
+    padding: 1rem 1rem 1.25rem;
+  }
+
+  .studio-font-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .stocking-treasure-card,

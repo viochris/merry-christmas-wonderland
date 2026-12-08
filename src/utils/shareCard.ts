@@ -6,8 +6,14 @@ import type { ChristmasCardConfig } from '../data/christmasJourneyData'
  * without being intercepted by generic OS share sheets or popup blockers.
  */
 export function buildWhatsAppShareUrl(config: ChristmasCardConfig, shareUrl: string): string {
-  const greeting = `Merry Christmas, ${config.to}!`
-  const intro = `${config.from} sent you a Christmas greeting card with music and surprises.`
-  const message = `${greeting}\n${intro}\n\nOpen your Christmas card here:\n${shareUrl}`
-  return `https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`
+  const lines = [
+    `*Merry Christmas, ${config.to}!*`,
+    '',
+    'I put together an interactive Christmas card for you. Open the link when you have a moment to wipe the snowy window, trim the tree, shake the snow globe, and read my note inside:',
+    '',
+    shareUrl,
+    '',
+    `Warmest wishes,\n${config.from}`,
+  ]
+  return `https://api.whatsapp.com/send?text=${encodeURIComponent(lines.join('\n'))}`
 }
