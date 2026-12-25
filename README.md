@@ -4,12 +4,13 @@
 
 **A cozy, four-moment interactive Christmas cottage experience, built for the browser.**
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-merry--christmas--wonderland.vercel.app-C42D36?style=for-the-badge&logo=vercel&logoColor=white)](https://merry-christmas-wonderland.vercel.app/)
 [![React 19](https://img.shields.io/badge/React-19-149ECA?style=for-the-badge&logo=react&logoColor=white)](https://react.dev/)
 [![TypeScript 5.7](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Vite 6](https://img.shields.io/badge/Vite-6-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
 [![GSAP 3](https://img.shields.io/badge/GSAP-3-88CE02?style=for-the-badge&logo=greensock&logoColor=white)](https://gsap.com/)
 
-[Overview](#overview) · [Features](#features) · [Architecture & Flow](#how-it-works) · [Tech Stack](#tech-stack) · [Getting Started](#getting-started) · [Project Structure](#project-structure) · [Design Philosophy](#design-philosophy) · [Personalization](#personalization) · [Credits](#media-artwork--license-credits)
+**[Live Demo](https://merry-christmas-wonderland.vercel.app/)** · [Overview](#overview) · [Features](#features) · [Architecture & Flow](#how-it-works) · [Tech Stack](#tech-stack) · [Getting Started](#getting-started) · [Project Structure](#project-structure) · [Design Philosophy](#design-philosophy) · [Personalization](#personalization) · [Credits](#media-artwork--license-credits)
 
 </div>
 
@@ -24,6 +25,8 @@
 This project solves that problem by packaging an entire four-room winter cottage journey inside a zero-backend, zero-login client-side application. Rather than reading a flat block of text right away, the recipient first unseals a crimson-and-gold velvet parcel and then moves at their own pace through four tactile scenes: wiping frost off a moonlit cottage window to reveal Santa flying above a snowy village (complete with a celebratory `"Ho! Ho! Ho!"`), trimming a musical Christmas tree, shaking a looping video snow globe beside three knitted wool stockings filled with surprises, and sitting by a crackling stone fireplace to read, listen to, restyle, export, or share their personalized Christmas letter.
 
 Every piece of state, audio synthesis, canvas particle physics, and card personalization runs locally in the browser, while the sender's custom recipient name, signature, stationery theme, calligraphy font, wax seal emblem, and message paragraphs live directly inside clean URL query parameters (`?to=...&from=...`). A single static deployment can therefore generate unlimited personalized links and direct WhatsApp greeting messages without ever needing a server or database.
+
+**Live demo:** **[merry-christmas-wonderland.vercel.app](https://merry-christmas-wonderland.vercel.app/)**
 
 > **Best Experienced on Laptop or Desktop (`1320px+` Widescreen):** This experience is **crafted and tuned primarily for laptop and desktop computers** rather than smartphones or small tablets. Because the cottage runs continuous HTML5 `<canvas>` snowfall (`475` particles desktop, `275` mobile), looping HD `<video>` animations, GSAP springs, frost blur effects, and live Web Audio synthesis simultaneously, mobile browsers and lower-powered phones may experience heavier battery/GPU load, occasional frame drops, vertical column stacking, and trimmed background scenery. Open it on a laptop or desktop screen for the smoothest performance and full side-by-side layout.
 
