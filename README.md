@@ -9,7 +9,7 @@
 [![Vite 6](https://img.shields.io/badge/Vite-6-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
 [![GSAP 3](https://img.shields.io/badge/GSAP-3-88CE02?style=for-the-badge&logo=greensock&logoColor=white)](https://gsap.com/)
 
-[Overview](#overview) · [Features](#features) · [Tech Stack](#tech-stack) · [Getting Started](#getting-started) · [Project Structure](#project-structure) · [How It Works](#how-it-works) · [Design Philosophy](#design-philosophy) · [Personalization](#personalization) · [Credits](#media-artwork--license-credits)
+[Overview](#overview) · [Features](#features) · [Architecture & Flow](#how-it-works) · [Tech Stack](#tech-stack) · [Getting Started](#getting-started) · [Project Structure](#project-structure) · [Design Philosophy](#design-philosophy) · [Personalization](#personalization) · [Credits](#media-artwork--license-credits)
 
 </div>
 
@@ -186,6 +186,81 @@ merry-christmas-wonderland/
 ---
 
 ## How It Works
+
+### Component & Persistent Room State Flow
+
+```mermaid
+flowchart TB
+    App["App.tsx<br/>roomIndex · config · curtainOpen · studioOpen<br/>windowFrost · treeOrnaments · globeProgress"]
+    Snow["RealisticSnowCanvas.tsx<br/>3-Layer Snow & Confetti Bursts"]
+    Frame["FestiveFrameDecor.tsx<br/>Pine Boughs & Village Border"]
+    Lights["TopFairyLights.tsx<br/>12 Interactive Chime Bulbs"]
+    Curtain["EntranceCurtain.tsx<br/>Wax-Sealed Parcel Overlay"]
+    Studio["PersonalizeStudioModal.tsx<br/>Live Editor, Presets & URL Sync"]
+    R1["MomentFrostWindow.tsx<br/>Room 1 · Wipeable Frost & Countdown"]
+    R2["MomentTrimTree.tsx<br/>Room 2 · 15-Ornament Musical Tree"]
+    R3["MomentGlobeStockings.tsx<br/>Room 3 · Video Globe & 3 Stockings"]
+    R4["MomentFiresideCard.tsx<br/>Room 4 · Hearth, Themes & Sharing"]
+    Audio["soundEngine.ts<br/>Hybrid MP3 + Web Audio Synth"]
+    Export["exportLetterPng.ts<br/>1200×1540 Canvas PNG"]
+    Share["shareCard.ts<br/>WhatsApp Deep Link"]
+
+    App --> Snow
+    App --> Frame
+    App --> Lights
+    App --> Curtain
+    App --> Studio
+    App --> R1
+    App --> R2
+    App --> R3
+    App --> R4
+
+    Curtain -->|"onStartAudioImmediate / onFinishOpen"| App
+    Studio -->|"onApply / onClose"| App
+    R1 -->|"onChangeFrostState / onStepInside"| App
+    R2 -->|"onChangeHungList / onToggleTopper"| App
+    R3 -->|"onUpdateProgress / onContinueToCard"| App
+    R4 -->|"onUpdateConfig / onOpenStudioModal"| App
+
+    App --> Audio
+    R1 --> Audio
+    R2 --> Audio
+    R3 --> Audio
+    R4 --> Export
+    R4 --> Share
+```
+
+### Entrance Unwrap, GSAP & Room Lifecycle
+
+```mermaid
+sequenceDiagram
+    actor User
+    participant App as App.tsx
+    participant Curtain as EntranceCurtain
+    participant GSAP as useGSAP + matchMedia
+    participant Audio as soundEngine.ts
+    participant Rooms as 4 Cottage Rooms
+
+    App->>App: parseInitialConfig() from URL query params
+    App->>Curtain: Render unopened wax-sealed parcel
+    User->>Curtain: Click "Tap Seal to Open Card & Play Music"
+    Curtain->>App: onStartAudioImmediate(withMusic: true)
+    App->>Audio: playUnwrapFanfare() + unlockAndPlay('festive-mp3')
+    Curtain-->>App: onFinishOpen() → curtainOpen = false
+    App->>GSAP: Check prefers-reduced-motion
+    alt Reduced Motion Enabled
+        GSAP-->>Rooms: Skip entrance tween
+    else Standard Motion
+        GSAP->>Rooms: Animate roomHostRef (y: 12 → 0, opacity: 0.35 → 1)
+    end
+    User->>Rooms: Wipe frost canvas to >= 86% (or Clear Window)
+    Rooms->>Audio: playUnwrapFanfare() + playSantaHoHoHo()
+    User->>Rooms: Switch rooms via Brass Sleigh bar (state preserved)
+    opt Export or Share from Room 4
+        User->>Rooms: Download Card PNG (document.fonts.ready → Canvas 1200×1540)
+        User->>Rooms: Share via WhatsApp (api.whatsapp.com deep link)
+    end
+```
 
 ### Room Navigation & Persistent Experience
 `App.tsx` tracks `roomIndex` (`0` to `3`) alongside lifted progress states for the window (`windowFrost`, including its wiped mask bitmap snapshot `maskDataUrl` and `isMelted` flag), tree (`treeOrnaments`, `treeTopperLit`), and shelf (`globeProgress` with active scene, shake count, and `openedStockings` map). Keeping these states in the root shell lets visitors jump freely between rooms using the top Brass Sleigh Navigation Bar or Next/Back buttons without losing wiped snow, custom tree ornaments, or opened stocking gifts.
